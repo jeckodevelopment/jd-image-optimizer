@@ -1,5 +1,6 @@
 """Build the Joomla preview ZIP and check its manifest references."""
 from io import BytesIO
+import hashlib
 from pathlib import Path
 from xml.etree import ElementTree as ET
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -44,4 +45,26 @@ with ZipFile(output, "w", ZIP_DEFLATED) as archive:
                     plugin_zip.write(path, path.relative_to(plugin))
         archive.writestr(f'{package.find("files").attrib["folder"]}/{filename}', data.getvalue())
 
+update = ET.Element("updates")
+entry = ET.SubElement(update, "update")
+for key, value in {
+    "name": "JD Image Optimizer",
+    "description": "JD Image Optimizer for Joomla",
+    "element": "pkg_jd_imageoptimizer",
+    "type": "package",
+    "client": "site",
+    "version": version,
+    "infourl": "https://github.com/jeckodevelopment/jd-image-optimizer",
+    "downloads": "",
+}.items():
+    if key != "downloads":
+        ET.SubElement(entry, key).text = value
+downloads = ET.SubElement(entry, "downloads")
+url = ET.SubElement(downloads, "downloadurl", {"type": "full", "format": "zip"})
+url.text = f"https://github.com/jeckodevelopment/jd-image-optimizer/releases/download/v{version}/{output.name}"
+ET.SubElement(entry, "targetplatform", {"name": "joomla", "version": "6\\.*"})
+ET.SubElement(entry, "php_minimum").text = "8.3.0"
+ET.SubElement(entry, "sha256").text = hashlib.sha256(output.read_bytes()).hexdigest()
+ET.indent(update)
+ET.ElementTree(update).write(ROOT / "updates.xml", encoding="utf-8", xml_declaration=True)
 print(output)

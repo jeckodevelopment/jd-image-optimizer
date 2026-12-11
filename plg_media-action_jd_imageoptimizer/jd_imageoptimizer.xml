@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <extension type="plugin" group="media-action" method="upgrade">
- <name>PLG_MEDIA_ACTION_JD_IMAGEOPTIMIZER</name><version>0.1.0-alpha.1</version><creationDate>2026-12-09</creationDate>
+ <name>PLG_MEDIA_ACTION_JD_IMAGEOPTIMIZER</name><version>0.1.0</version><creationDate>2026-12-09</creationDate>
  <author>Jecko Development</author>
  <authorUrl>https://github.com/jeckodevelopment/jd-image-optimizer</authorUrl><license>GNU General Public License version 2 or later</license>
  <description>PLG_MEDIA_ACTION_JD_IMAGEOPTIMIZER_XML_DESCRIPTION</description>
@@ -14,5 +14,8 @@
  <field name="max_edge" type="list" default="1920" label="PLG_JDIMG_EDGE"><option value="1200">1200 px</option><option value="1600">1600 px</option><option value="1920">1920 px</option><option value="2560">2560 px</option><option value="0">PLG_JDIMG_NO_RESIZE</option></field>
  <field name="excluded_folders" type="textarea" rows="5" default="images/logos&#10;images/branding" label="PLG_JDIMG_EXCLUDED" description="PLG_JDIMG_EXCLUDED_DESC" filter="string"/>
  </fieldset></fields></config>
+  <updateservers>
+    <server type="extension" name="JD Image Optimizer Updates">https://raw.githubusercontent.com/jeckodevelopment/jd-image-optimizer/main/updates.xml</server>
+  </updateservers>
 </extension>
 

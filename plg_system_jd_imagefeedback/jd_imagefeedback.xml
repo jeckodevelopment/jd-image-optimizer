@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <extension type="plugin" group="system" method="upgrade">
-  <name>PLG_SYSTEM_JD_IMAGEFEEDBACK</name><version>0.1.0-alpha.1</version><creationDate>2026-12-09</creationDate>
+  <name>PLG_SYSTEM_JD_IMAGEFEEDBACK</name><version>0.1.0</version><creationDate>2026-12-09</creationDate>
   <author>Jecko Development</author>
  <authorUrl>https://github.com/jeckodevelopment/jd-image-optimizer</authorUrl><license>GNU General Public License version 2 or later</license>
   <description>PLG_SYSTEM_JD_IMAGEFEEDBACK_XML_DESCRIPTION</description>
@@ -9,5 +9,8 @@
   <files><folder plugin="jd_imagefeedback">services</folder><folder>src</folder><filename>script.php</filename></files>
   <media destination="plg_system_jd_imagefeedback" folder="media"><folder>js</folder></media>
   <languages><language tag="en-GB">language/en-GB/plg_system_jd_imagefeedback.ini</language><language tag="en-GB">language/en-GB/plg_system_jd_imagefeedback.sys.ini</language><language tag="it-IT">language/it-IT/plg_system_jd_imagefeedback.ini</language><language tag="it-IT">language/it-IT/plg_system_jd_imagefeedback.sys.ini</language></languages>
+  <updateservers>
+    <server type="extension" name="JD Image Optimizer Updates">https://raw.githubusercontent.com/jeckodevelopment/jd-image-optimizer/main/updates.xml</server>
+  </updateservers>
 </extension>
 

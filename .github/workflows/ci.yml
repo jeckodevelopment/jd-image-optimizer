@@ -1,4 +1,4 @@
-name: Joomla preview
+name: Joomla package and update feed
 on:
   pull_request:
   push:
@@ -52,6 +52,7 @@ jobs:
           node --check plg_system_jd_imagefeedback/media/js/feedback.js
           php tests/image-optimizer.php
           python3 tools/package.py
+          python3 -c 'from xml.etree import ElementTree as E; r=E.parse("updates.xml").getroot(); assert r.findtext("update/element")=="pkg_jd_imageoptimizer"; assert r.findtext("update/version")=="0.1.0"; assert r.findtext("update/sha256")' 
       - name: Generate disposable Joomla test credentials
         run: |
           password="CiTest-$(openssl rand -hex 16)!"
@@ -81,6 +82,7 @@ jobs:
         with:
           name: joomla-preview
           path: dist/*.zip
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
