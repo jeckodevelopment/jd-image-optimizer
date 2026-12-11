@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="package" method="upgrade">
+  <name>JD Image Optimizer</name>
+  <packagename>jd_imageoptimizer</packagename>
+  <version>0.1.0</version>
+  <creationDate>2026-12-09</creationDate>
+  <author>Jecko Development</author>
+  <authorUrl>https://github.com/jeckodevelopment/jd-image-optimizer</authorUrl>
+  <license>GNU General Public License version 3</license>
+  <description>Converts new JPEG and PNG uploads to WebP in Joomla Media Manager and displays the result.</description>
+  <blockChildUninstall>true</blockChildUninstall>
+  <files folder="packages">
+    <file type="plugin" id="jd_imageoptimizer" group="media-action">plg_media-action_jd_imageoptimizer.zip</file>
+    <file type="plugin" id="jd_imagefeedback" group="system">plg_system_jd_imagefeedback.zip</file>
+  </files>
+  <updateservers>
+    <server type="extension" name="JD Image Optimizer Updates">https://raw.githubusercontent.com/jeckodevelopment/jd-image-optimizer/main/updates.xml</server>
+  </updateservers>
+</extension>

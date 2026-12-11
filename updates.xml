@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<updates>
+  <update>
+    <name>JD Image Optimizer</name>
+    <description>JD Image Optimizer for Joomla</description>
+    <element>pkg_jd_imageoptimizer</element>
+    <type>package</type>
+    <client>site</client>
+    <version>0.1.0</version>
+    <infourl>https://github.com/jeckodevelopment/jd-image-optimizer</infourl>
+    <downloads>
+      <downloadurl type="full" format="zip">https://github.com/jeckodevelopment/jd-image-optimizer/releases/download/v0.1.0/pkg_jd_imageoptimizer-0.1.0.zip</downloadurl>
+    </downloads>
+    <targetplatform name="joomla" version="6\.*" />
+    <php_minimum>8.3.0</php_minimum>
+    <sha256>5ebecaf4e0e3f79147dfef5643eb74e698368b2505484b1eed66b4fc4491b9b6</sha256>
+  </update>
+</updates>
