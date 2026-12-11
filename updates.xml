@@ -13,6 +13,6 @@
     </downloads>
     <targetplatform name="joomla" version="6\.*" />
     <php_minimum>8.3.0</php_minimum>
-    <sha256>d3872857390a97a08eeba9c2dc95926e5cc16b99e00c98ea5c63fbc1440596c6</sha256>
+    <sha256>2d041e61c5d43c8c9034a8ff5ca9b5637c6534d9003739a3ef4fb236a222906d</sha256>
   </update>
 </updates>
