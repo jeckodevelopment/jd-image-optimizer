@@ -4,7 +4,7 @@
  <author>Jecko Development</author>
   <authorEmail>info@jeckodevelopment.com</authorEmail>
   <copyright>Jecko Development</copyright>
- <authorUrl>https://github.com/jeckodevelopment/jd-image-optimizer</authorUrl><license>GNU General Public License version 2 or later</license>
+ <authorUrl>https://github.com/jeckodevelopment/jd-image-optimizer</authorUrl><license>GNU General Public License version 3 or later</license>
  <description>PLG_MEDIA_ACTION_JD_IMAGEOPTIMIZER_XML_DESCRIPTION</description>
  <namespace path="src">JeckoDevelopment\JDImageOptimizer\Plugin\MediaAction\ImageOptimizer</namespace>
  <files><folder plugin="jd_imageoptimizer">services</folder><folder>src</folder></files>

@@ -2,7 +2,7 @@
 
 ## 0.1.1 — 2026-12-12
 
-- Add GPL license and copyright notices to every PHP file.
+- Add GPL-3.0-or-later license and copyright notices to every PHP file.
 - Add author email and copyright metadata to the Joomla manifests.
 - Use extension-specific language keys recognized by Joomla tooling.
 - Update the public release notes and installation instructions in English.

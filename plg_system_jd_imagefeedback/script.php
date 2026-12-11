@@ -1,7 +1,7 @@
 <?php
 /**
  * @copyright 2026 Jecko Development
- * @license GNU General Public License version 2 or later; see LICENSE.
+ * @license GNU General Public License version 3 or later; see LICENSE.
  */
 defined('_JEXEC') or die;
 use Joomla\CMS\Factory;

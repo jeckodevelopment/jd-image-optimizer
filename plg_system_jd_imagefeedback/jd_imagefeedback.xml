@@ -4,7 +4,7 @@
   <author>Jecko Development</author>
   <authorEmail>info@jeckodevelopment.com</authorEmail>
   <copyright>Jecko Development</copyright>
- <authorUrl>https://github.com/jeckodevelopment/jd-image-optimizer</authorUrl><license>GNU General Public License version 2 or later</license>
+ <authorUrl>https://github.com/jeckodevelopment/jd-image-optimizer</authorUrl><license>GNU General Public License version 3 or later</license>
   <description>PLG_SYSTEM_JD_IMAGEFEEDBACK_XML_DESCRIPTION</description>
   <namespace path="src">JeckoDevelopment\JDImageOptimizer\Plugin\System\ImageFeedback</namespace>
   <scriptfile>script.php</scriptfile>
