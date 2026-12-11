@@ -50,7 +50,7 @@ try {
  const overwrite=(await upload('excluded.png','/ci-optimizer/excluded',true)).item;
  assert.equal(overwrite.name,'excluded.png');
  // A real user upload through the native browser UI, not only direct API calls.
- async function uiUpload(name) {
+ async function uiUpload(name,expectedMessage='Converted to WebP',captureScreenshot=true) {
    const response=page.waitForResponse(res=>res.request().method()==='POST'&&res.url().includes('task=api.files'));
    await page.locator('#com-media input[type=file]').first().setInputFiles({name,mimeType:'image/png',buffer:Buffer.from(png,'base64')});
    const res=await response;
@@ -59,7 +59,7 @@ try {
    const feedback=page.locator('#jd-image-feedback');
    await feedback.getByText(name,{exact:false}).waitFor({state:'visible'});
    const message=await feedback.innerText();
-   assert.ok(message.includes('Converted to WebP'),message);
+   assert.ok(message.includes(expectedMessage),message);
    const displayed=await feedback.evaluate(el=>{
      const alert=el.querySelector('joomla-alert');
      const rect=alert?.getBoundingClientRect();
@@ -70,7 +70,7 @@ try {
    await feedback.scrollIntoViewIfNeeded();
    const screenshotDir=join('dist','jed-screenshots');
    mkdirSync(screenshotDir,{recursive:true});
-   await page.screenshot({path:join(screenshotDir,'01-media-manager-webp-conversion.png')});
+   if(captureScreenshot) await page.screenshot({path:join(screenshotDir,'01-media-manager-webp-conversion.png')});
    return body;
  }
  const ui=await uiUpload('ui-cover.png');
@@ -82,7 +82,7 @@ try {
    db("UPDATE ci_extensions SET params=JSON_SET(COALESCE(NULLIF(params,''),'{}'),'$.image_extensions','jpg,jpeg,png') WHERE element='com_media' AND type='component'");
    await page.reload();
    await page.waitForFunction(()=>window.Joomla?.jdImageFeedbackInstalled===true);
-   const blocked=await uiUpload('ui-policy.png');
+   const blocked=await uiUpload('ui-policy.png','missing from Media image extensions',false);
    assert.equal(blocked.data.name,'ui-policy.png');
    assert.ok((await page.locator('#jd-image-feedback').innerText()).includes('missing from Media image extensions'));
  } finally {
