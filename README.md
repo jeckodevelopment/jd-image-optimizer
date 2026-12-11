@@ -2,9 +2,9 @@
 
 JD Image Optimizer converts new JPEG and PNG uploads from Joomla Media Manager’s local Images adapter into WebP when the converted file is smaller. Joomla returns the new filename, and Media Manager displays the size savings or the reason the original format was retained.
 
-## Install the preview
+## Install
 
-1. Download the `joomla-preview` artifact from a successful GitHub Actions run and extract its outer archive.
+1. Download the latest installable package from the [GitHub Releases page](https://github.com/jeckodevelopment/jd-image-optimizer/releases).
 2. In Joomla 6, install `pkg_jd_imageoptimizer-0.1.0.zip` via **System → Install → Extensions**.
 3. Enable **Media Action – JD Image Optimizer** in **Plugins**. The system companion is enabled on first installation.
 4. In Media settings, allow the input formats and WebP in the relevant extension and MIME lists.
@@ -24,4 +24,4 @@ Run `python3 tools/package.py` to build the installable ZIP in `dist/`. Run `php
 
 ## License
 
-Copyright holders and original author attribution are retained. The plugin manifests credit Jecko Development and retain the original GPL-2.0-or-later notices. This package is distributed under GPL version 3, included in [LICENSE](LICENSE).
+The plugins are licensed under GPL-2.0-or-later. See [LICENSE](LICENSE) for the applicable license text. Copyright Jecko Development.

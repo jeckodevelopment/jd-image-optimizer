@@ -6,13 +6,13 @@
     <element>pkg_jd_imageoptimizer</element>
     <type>package</type>
     <client>site</client>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
     <infourl>https://github.com/jeckodevelopment/jd-image-optimizer</infourl>
     <downloads>
-      <downloadurl type="full" format="zip">https://github.com/jeckodevelopment/jd-image-optimizer/releases/download/v0.1.0/pkg_jd_imageoptimizer-0.1.0.zip</downloadurl>
+      <downloadurl type="full" format="zip">https://github.com/jeckodevelopment/jd-image-optimizer/releases/download/v0.1.1/pkg_jd_imageoptimizer-0.1.1.zip</downloadurl>
     </downloads>
     <targetplatform name="joomla" version="6\.*" />
     <php_minimum>8.3.0</php_minimum>
-    <sha256>4a955f0e7ee3660871deaff1f25b6aa5190c62f671a42f5d96dae5e6ae9d295e</sha256>
+    <sha256>3469970829f65bf524cdf8a1a6871a6a60dfd3a6bede7b2f782b02948c270a15</sha256>
   </update>
 </updates>

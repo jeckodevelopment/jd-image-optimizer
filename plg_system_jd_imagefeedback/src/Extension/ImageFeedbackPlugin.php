@@ -1,4 +1,8 @@
 <?php
+/**
+ * @copyright 2026 Jecko Development
+ * @license GNU General Public License version 2 or later; see LICENSE.
+ */
 namespace JeckoDevelopment\JDImageOptimizer\Plugin\System\ImageFeedback\Extension;
 defined('_JEXEC') or die;
 use Joomla\CMS\Document\HtmlDocument;

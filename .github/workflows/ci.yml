@@ -46,13 +46,13 @@ jobs:
           php-version: '${{ matrix.php }}'
           extensions: mysqli, pdo_mysql, mbstring, xml, zip, intl, gd, exif, curl
           coverage: none
-      - name: Check and build preview
+      - name: Check JED package and build release
         run: |
           find . -name '*.php' -print0 | xargs -0 -n1 php -l
           node --check plg_system_jd_imagefeedback/media/js/feedback.js
           php tests/image-optimizer.php
           python3 tools/package.py
-          python3 -c 'from xml.etree import ElementTree as E; r=E.parse("updates.xml").getroot(); assert r.findtext("update/element")=="pkg_jd_imageoptimizer"; assert r.findtext("update/version")=="0.1.0"; assert r.findtext("update/sha256")' 
+          python3 -c 'from xml.etree import ElementTree as E; r=E.parse("updates.xml").getroot(); assert r.findtext("update/element")=="pkg_jd_imageoptimizer"; assert r.findtext("update/version")=="0.1.1"; assert r.findtext("update/sha256")' 
       - name: Generate disposable Joomla test credentials
         run: |
           password="CiTest-$(openssl rand -hex 16)!"

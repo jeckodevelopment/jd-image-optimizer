@@ -1,4 +1,8 @@
 <?php
+/**
+ * @copyright 2026 Jecko Development
+ * @license GNU General Public License version 2 or later; see LICENSE.
+ */
 define('_JEXEC', 1);
 require __DIR__ . '/../plg_media-action_jd_imageoptimizer/src/Optimizer.php';
 use JeckoDevelopment\JDImageOptimizer\Plugin\MediaAction\ImageOptimizer\Optimizer;

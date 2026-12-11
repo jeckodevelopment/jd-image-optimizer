@@ -1,4 +1,8 @@
 <?php
+/**
+ * @copyright 2026 Jecko Development
+ * @license GNU General Public License version 2 or later; see LICENSE.
+ */
 namespace JeckoDevelopment\JDImageOptimizer\Plugin\MediaAction\ImageOptimizer\Extension;
 defined('_JEXEC') or die;
 
@@ -104,10 +108,10 @@ final class ImageOptimizerPlugin extends CMSPlugin implements SubscriberInterfac
         [$reason, $before, $after] = $this->pending[$id];
         unset($this->pending[$id]);
         if ($reason === 'converted') {
-            $message = Text::sprintf('PLG_JDIMG_RESULT_CONVERTED', number_format($before / 1024, 1), number_format($after / 1024, 1), (int) round((1 - $after / $before) * 100));
+            $message = Text::sprintf('PLG_MEDIA_ACTION_JD_IMAGEOPTIMIZER_RESULT_CONVERTED', number_format($before / 1024, 1), number_format($after / 1024, 1), (int) round((1 - $after / $before) * 100));
             $type = 'message';
         } else {
-            $message = Text::sprintf('PLG_JDIMG_RESULT_SKIPPED', Text::_('PLG_JDIMG_REASON_' . strtoupper(str_replace('-', '_', $reason))));
+            $message = Text::sprintf('PLG_MEDIA_ACTION_JD_IMAGEOPTIMIZER_RESULT_SKIPPED', Text::_('PLG_MEDIA_ACTION_JD_IMAGEOPTIMIZER_REASON_' . strtoupper(str_replace('-', '_', $reason))));
             $type = in_array($reason, ['unsupported-format', 'excluded-folder', 'overwrite', 'format-disabled', 'not-smaller'], true) ? 'notice' : 'warning';
         }
         // Native JsonResponse includes this queue; a small system companion
