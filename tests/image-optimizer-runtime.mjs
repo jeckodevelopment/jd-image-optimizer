@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 const browser = await chromium.launch();
-const page = await browser.newPage();
+const page = await browser.newPage({ viewport: { width: 1600, height: 700 } });
 page.on('pageerror',e=>console.error('Browser page error:',String(e)));
 page.on('requestfailed',r=>console.error('Failed request:',r.url(),r.failure()));
 const base = 'http://127.0.0.1:8080/administrator/index.php';
@@ -62,6 +62,9 @@ try {
  const ui=await uiUpload('ui-cover.png');
  assert.match(ui.data.name,/\.webp$/);
  assert.ok((await page.locator('#jd-image-feedback').innerText()).includes('Converted to WebP'));
+ const screenshotDir=join('dist','jed-screenshots');
+ mkdirSync(screenshotDir,{recursive:true});
+ await page.screenshot({path:join(screenshotDir,'01-media-manager-webp-conversion.png')});
  // Reproduce old Joomla media settings that allow PNG but not WebP.
  const oldParams=db("SELECT params FROM ci_extensions WHERE element='com_media' AND type='component'").trim();
  try {
