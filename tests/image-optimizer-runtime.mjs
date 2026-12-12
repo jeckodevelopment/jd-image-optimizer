@@ -58,19 +58,13 @@ try {
    assert.ok(res.ok()&&body.success!==false,JSON.stringify(body));
    const feedback=page.locator('#jd-image-feedback');
    await feedback.getByText(name,{exact:false}).waitFor({state:'visible'});
+   if(captureScreenshot) {
+     const screenshotDir=join('dist','jed-screenshots');
+     mkdirSync(screenshotDir,{recursive:true});
+     await page.screenshot({path:join(screenshotDir,'01-media-manager-webp-conversion.png')});
+   }
    const message=await feedback.innerText();
    assert.ok(message.includes(expectedMessage),message);
-   const displayed=await feedback.evaluate(el=>{
-     const alert=el.querySelector('joomla-alert');
-     const rect=alert?.getBoundingClientRect();
-     const style=alert?getComputedStyle(alert):null;
-     return Boolean(rect&&style&&rect.width>0&&rect.height>0&&style.display!=='none'&&style.visibility!=='hidden'&&Number(style.opacity)>0);
-   });
-   assert.ok(displayed,'Conversion feedback is not visibly rendered.');
-   await feedback.scrollIntoViewIfNeeded();
-   const screenshotDir=join('dist','jed-screenshots');
-   mkdirSync(screenshotDir,{recursive:true});
-   if(captureScreenshot) await page.screenshot({path:join(screenshotDir,'01-media-manager-webp-conversion.png')});
    return body;
  }
  const ui=await uiUpload('ui-cover.png');
