@@ -57,7 +57,7 @@ try {
    const body=await res.json();
    assert.ok(res.ok()&&body.success!==false,JSON.stringify(body));
    const feedback=page.locator('#jd-image-feedback');
-   await feedback.getByText(name,{exact:false}).waitFor({state:'visible'});
+   await feedback.getByText(expectedMessage,{exact:false}).waitFor({state:'visible'});
    if(captureScreenshot) {
      const screenshotDir=join('dist','jed-screenshots');
      mkdirSync(screenshotDir,{recursive:true});
